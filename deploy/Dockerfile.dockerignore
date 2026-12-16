@@ -1,0 +1,14 @@
+**
+!web/
+!web/package*.json
+!web/index.html
+!web/vite.config.js
+!web/src/
+!web/src/**
+!web/public/
+!web/public/**
+!deploy/
+!deploy/Caddyfile
+**/.env*
+**/node_modules/
+**/dist/

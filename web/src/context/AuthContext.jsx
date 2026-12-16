@@ -18,14 +18,14 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
 
   /*
-   * Remove SmartHire's custom session expiry timestamp.
+   * Remove RoleVellum's custom session expiry timestamp.
    */
   const clearSessionExpiry = () => {
     localStorage.removeItem(SESSION_EXPIRY_KEY);
   };
 
   /*
-   * Create a SmartHire session expiry timestamp.
+   * Create a RoleVellum session expiry timestamp.
    */
   const setSessionExpiry = () => {
     const expiresAt = Date.now() + SESSION_DURATION;
@@ -34,7 +34,7 @@ export function AuthProvider({ children }) {
   };
 
   /*
-   * Check SmartHire's custom session lifetime.
+   * Check RoleVellum's custom session lifetime.
    */
   const isSessionExpired = () => {
     const expiresAt = Number(localStorage.getItem(SESSION_EXPIRY_KEY));
@@ -47,7 +47,7 @@ export function AuthProvider({ children }) {
   };
 
   /*
-   * Force logout when SmartHire's custom session
+   * Force logout when RoleVellum's custom session
    * lifetime has expired.
    */
   const forceSignOut = async () => {
@@ -105,7 +105,7 @@ export function AuthProvider({ children }) {
         }
 
         /*
-         * Existing session has exceeded SmartHire's
+         * Existing session has exceeded RoleVellum's
          * custom session duration.
          */
         if (isSessionExpired()) {
@@ -190,7 +190,7 @@ export function AuthProvider({ children }) {
        */
       if (event === "TOKEN_REFRESHED" && nextSession) {
         /*
-         * If SmartHire's custom session lifetime has
+         * If RoleVellum's custom session lifetime has
          * expired, invalidate the session.
          */
         if (isSessionExpired()) {
@@ -224,7 +224,7 @@ export function AuthProvider({ children }) {
     });
 
     /*
-     * Periodically check SmartHire's custom session
+     * Periodically check RoleVellum's custom session
      * expiration.
      */
     const interval = setInterval(async () => {
@@ -268,7 +268,7 @@ export function AuthProvider({ children }) {
    */
   const signIn = async (email, password) => {
     if (!supabase) {
-      throw new Error("SmartHire authentication is not configured.");
+      throw new Error("RoleVellum authentication is not configured.");
     }
 
     const cleanEmail = email.trim().toLowerCase();
@@ -312,7 +312,7 @@ export function AuthProvider({ children }) {
    */
   const signUp = async (email, password, fullName) => {
     if (!supabase) {
-      throw new Error("SmartHire authentication is not configured.");
+      throw new Error("RoleVellum authentication is not configured.");
     }
 
     const cleanEmail = email.trim().toLowerCase();
@@ -323,6 +323,7 @@ export function AuthProvider({ children }) {
       email: cleanEmail,
       password,
       options: {
+          emailRedirectTo: window.location.origin + "/rewrite",
         data: {
           full_name: cleanName,
         },
@@ -357,7 +358,7 @@ export function AuthProvider({ children }) {
    */
   const signOut = async () => {
     if (!supabase) {
-      throw new Error("SmartHire authentication is not configured.");
+      throw new Error("RoleVellum authentication is not configured.");
     }
 
     clearSessionExpiry();

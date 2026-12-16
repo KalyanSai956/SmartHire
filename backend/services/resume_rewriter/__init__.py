@@ -1,0 +1,1 @@
+"""Structure-preserving resume tailoring."""

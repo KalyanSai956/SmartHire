@@ -1,0 +1,94 @@
+{
+    "metrics": {
+        "run_ms": {
+            "med": 979,
+            "p(95)": 1773.3999999999996
+        },
+        "vus": {
+            "value": 20,
+            "min": 20,
+            "max": 20
+        },
+        "data_received": {
+            "count": 1192125,
+            "rate": 76294.90770106543
+        },
+        "iterations": {
+            "count": 289,
+            "rate": 18.495735200258284
+        },
+        "http_req_blocked": {
+            "med": 0,
+            "p(95)": 0
+        },
+        "http_req_sending": {
+            "med": 0,
+            "p(95)": 0.6281749999999994
+        },
+        "completed": {
+            "count": 289,
+            "rate": 18.495735200258284
+        },
+        "iteration_duration": {
+            "med": 978.8754,
+            "p(95)": 1773.1855599999994
+        },
+        "run_error": {
+            "passes": 0,
+            "fails": 289,
+            "thresholds": {
+                "rate==0": false
+            },
+            "value": 0
+        },
+        "data_sent": {
+            "count": 10834899,
+            "rate": 693423.6083928834
+        },
+        "http_req_waiting": {
+            "med": 61.22195,
+            "p(95)": 172.98493
+        },
+        "http_req_receiving": {
+            "med": 359.26635,
+            "p(95)": 1099.2405899999999
+        },
+        "http_req_connecting": {
+            "med": 0,
+            "p(95)": 0
+        },
+        "http_reqs": {
+            "rate": 36.99147040051657,
+            "count": 578
+        },
+        "http_req_duration{expected_response:true}": {
+            "med": 474.26625,
+            "p(95)": 1180.4664699999996
+        },
+        "http_req_tls_handshaking": {
+            "p(95)": 0,
+            "med": 0
+        },
+        "vus_max": {
+            "value": 20,
+            "min": 20,
+            "max": 20
+        },
+        "http_req_duration": {
+            "med": 474.26625,
+            "p(95)": 1180.4664699999996
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 578,
+            "value": 0
+        }
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {}
+    }
+}

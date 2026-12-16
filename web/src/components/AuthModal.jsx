@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 
 import { ArrowRight, LockKeyhole, Mail, UserRound, X } from "lucide-react";
 
-import { useAuth } from "../context/AuthContext";
+import { useAuth, supabase } from "../context/AuthContext";
 import "../CSS/AuthModal.css";
 
 function isValidGmail(email) {
@@ -33,7 +33,7 @@ function getAuthErrorMessage(error, isLogin) {
     message.includes("email not confirmed") ||
     message.includes("email confirmation")
   ) {
-    return "Email confirmation is enabled in Supabase. Please disable it to use instant sign up.";
+    return "Confirm your email before signing in.";
   }
 
   if (message.includes("password")) {
@@ -82,9 +82,12 @@ export default function AuthModal({ mode = "login", onClose, onModeChange }) {
    */
   useEffect(() => {
     document.body.style.overflow = "hidden";
+    const close=e=>{if(e.key==="Escape")onClose()}
+    window.addEventListener("keydown",close)
+    document.querySelector(".auth-modal .google")?.focus()
 
     return () => {
-      document.body.style.overflow = "";
+      window.removeEventListener("keydown",close);document.body.style.overflow = "";
     };
   }, []);
 
@@ -148,7 +151,7 @@ export default function AuthModal({ mode = "login", onClose, onModeChange }) {
      */
     if (!configured) {
       setError(
-        "SmartHire authentication is not configured. Please check your environment settings.",
+        "RoleVellum authentication is not configured. Please check your environment settings.",
       );
       return;
     }
@@ -251,7 +254,7 @@ export default function AuthModal({ mode = "login", onClose, onModeChange }) {
          */
         onClose();
 
-        navigate("/dashboard", {
+        navigate("/rewrite", {
           replace: true,
         });
 
@@ -273,7 +276,7 @@ export default function AuthModal({ mode = "login", onClose, onModeChange }) {
         setBusy(false);
 
         setError(
-          "Account created, but automatic sign in was not completed. Please disable email confirmation in Supabase and try again.",
+          "Account created, but automatic sign in was not completed. Check your email to confirm your account.",
         );
 
         return;
@@ -282,11 +285,11 @@ export default function AuthModal({ mode = "login", onClose, onModeChange }) {
       /*
        * Signup succeeded.
        *
-       * Go directly to onboarding.
+       * Open the resume editor.
        */
       onClose();
 
-      navigate("/onboarding", {
+      navigate("/rewrite", {
         replace: true,
       });
     } catch (authError) {
@@ -331,10 +334,10 @@ export default function AuthModal({ mode = "login", onClose, onModeChange }) {
 
           <div className="auth-modal-brand">
             <img
-              src="/hi-logo-nav.svg"
-              alt="SmartHire"
-              width="160"
-              height="26"
+              src="/mark.svg"
+              alt="RoleVellum"
+              width="34"
+              height="34"
             />
           </div>
 
@@ -348,11 +351,31 @@ export default function AuthModal({ mode = "login", onClose, onModeChange }) {
             <p className="auth-modal-subtitle">
               {isLogin
                 ? "Welcome back! Enter your details to continue."
-                : "Start analyzing your resume in seconds."}
+                : "Tailor your resume to a job description."}
             </p>
           </div>
 
-          {/* FORM */}
+          <button
+            className="google"
+            type="button"
+            disabled={busy || !configured}
+            onClick={async () => {
+              setBusy(true);
+              try {
+                const { error } = await supabase.auth.signInWithOAuth({
+                  provider: "google",
+                  options: { redirectTo: window.location.origin + "/rewrite" },
+                });
+                if (error) throw error;
+              } catch {
+                setError("Could not start Google sign-in.");
+                setBusy(false);
+              }
+            }}
+          >
+            Continue with Google
+          </button>
+          <p className="divider">or use email</p>
 
           <form onSubmit={submit}>
             {/* FULL NAME — SIGNUP ONLY */}

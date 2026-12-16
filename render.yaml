@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: rolevellum
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./deploy/Render.Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeployTrigger: "off"
+    envVars:
+      - key: SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_PUBLISHABLE_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: USAGE_SECRET
+        sync: false
+      - key: GROQ_MODEL
+        value: llama-3.3-70b-versatile
+      # Zero disables generation. Add GROQ_API_KEY privately only if enabling it.
+      - key: GROQ_DAILY_USD
+        value: "0"
+      - key: GROQ_MAX_CALL_USD
+        value: "0"
+      - key: APP_ENV
+        value: production

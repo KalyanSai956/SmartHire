@@ -1,4 +1,3 @@
 User-agent: *
-Allow: /
-
-Sitemap: https://smarthirework.vercel.app/sitemap.xml
+Disallow: /history
+Disallow: /rewrite

@@ -1,0 +1,94 @@
+{
+    "metrics": {
+        "http_req_waiting": {
+            "med": 18.268700000000003,
+            "p(95)": 66.86784999999999
+        },
+        "http_req_connecting": {
+            "med": 0,
+            "p(95)": 0
+        },
+        "iteration_duration": {
+            "med": 513.8865,
+            "p(95)": 673.4981
+        },
+        "run_error": {
+            "passes": 0,
+            "fails": 151,
+            "thresholds": {
+                "rate==0": false
+            },
+            "value": 0
+        },
+        "http_reqs": {
+            "count": 302,
+            "rate": 19.617029847609714
+        },
+        "http_req_sending": {
+            "med": 0,
+            "p(95)": 1.019885
+        },
+        "http_req_receiving": {
+            "med": 188.09175,
+            "p(95)": 455.5656899999999
+        },
+        "vus_max": {
+            "max": 5,
+            "value": 5,
+            "min": 5
+        },
+        "http_req_blocked": {
+            "med": 0,
+            "p(95)": 0
+        },
+        "iterations": {
+            "count": 151,
+            "rate": 9.808514923804857
+        },
+        "vus": {
+            "value": 5,
+            "min": 5,
+            "max": 5
+        },
+        "run_ms": {
+            "med": 514,
+            "p(95)": 673.5
+        },
+        "http_req_duration": {
+            "med": 217.03719999999998,
+            "p(95)": 473.186415
+        },
+        "http_req_tls_handshaking": {
+            "med": 0,
+            "p(95)": 0
+        },
+        "data_sent": {
+            "count": 5661141,
+            "rate": 367731.03300836793
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 302,
+            "value": 0
+        },
+        "http_req_duration{expected_response:true}": {
+            "med": 217.03719999999998,
+            "p(95)": 473.186415
+        },
+        "completed": {
+            "count": 151,
+            "rate": 9.808514923804857
+        },
+        "data_received": {
+            "count": 622875,
+            "rate": 40460.12406069504
+        }
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {}
+    }
+}

@@ -1,0 +1,50 @@
+services:
+  grammar:
+    build:
+      context: .
+      dockerfile: deploy/LanguageTool.Dockerfile
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8081/v2/languages"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
+  api:
+    build: .
+    env_file: .env
+    environment:
+      LANGUAGETOOL_URL: http://grammar:8081
+    depends_on:
+      grammar:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health',timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 4
+      start_period: 10s
+  web:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+      args:
+        VITE_SUPABASE_URL: ${SUPABASE_URL:?Set SUPABASE_URL}
+        VITE_SUPABASE_PUBLISHABLE_KEY: ${VITE_SUPABASE_PUBLISHABLE_KEY:?Set the public Supabase key}
+        VITE_SITE_URL: ${WEB_ORIGIN:?Set WEB_ORIGIN}
+    environment:
+      SITE_ADDRESS: ${WEB_ORIGIN:?Set WEB_ORIGIN}
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "${HTTP_BIND:-80}:80"
+      - "${HTTPS_BIND:-443}:443"
+    restart: unless-stopped
+    volumes:
+      - certificates:/data
+      - caddy_config:/config
+volumes:
+  certificates:
+  caddy_config:

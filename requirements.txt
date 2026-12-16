@@ -1,19 +1,12 @@
 fastapi
 uvicorn
 python-dotenv
-pydantic
-PyJWT
+PyJWT[crypto]
 httpx
-numpy
-spacy
-fastembed          # ONNX embeddings: replaces torch + sentence-transformers
-rapidfuzz
-redis
-cryptography
-groq
-jinja2
-pdfplumber         # primary PDF text extraction
-pypdf              # fallback extraction (replaces deprecated PyPDF2)
-python-docx
+psycopg[binary,pool]>=3.2
+pdfplumber
+python-docx>=1.2
 python-multipart
-weasyprint>=62     # HTML -> PDF reports: replaces playwright + Chromium
+reportlab>=4
+tzdata
+sentence-transformers>=5.2,<6

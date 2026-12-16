@@ -1,0 +1,242 @@
+.ats-report {
+  display: grid;
+  gap: 16px;
+  overflow-wrap: anywhere;
+}
+.ats-report h2 {
+  margin: 6px 0 0;
+}
+.ats-report h3:first-child,
+.ats-report .row h3 {
+  margin: 0;
+}
+.report-metric {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.report-metric summary > div {
+  flex: 1;
+  min-width: 0;
+}
+.report-metric summary .row {
+  font-size: 0.94rem;
+  gap: 5px;
+}
+.report-metric summary span {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+.report-metric strong {
+  font-size: 1rem;
+  color: var(--ink);
+}
+.report-metric .track {
+  margin-top: 9px;
+}
+.report-metric summary > svg,
+.findings summary > svg,
+.method svg {
+  color: var(--muted);
+}
+.report-metric[open] .track div {
+  background: var(--green);
+}
+.method {
+  font-size: 0.88rem;
+  color: var(--blue);
+  margin-top: 18px;
+}
+.signal {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  color: var(--ink);
+  font-size: 0.9rem;
+  margin-top: 12px;
+}
+.signal svg {
+  color: var(--green);
+  align-self: flex-start;
+  margin-top: 2px;
+}
+.signal b {
+  font-size: 0.78rem;
+  color: var(--green);
+}
+.attention svg,
+.attention b {
+  color: #a2570b;
+}
+.findings details {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.findings summary {
+  justify-content: flex-start;
+  font-size: 0.93rem;
+}
+.findings details:last-child {
+  padding-bottom: 0;
+}
+.ats-report blockquote {
+  padding: 14px 16px;
+  margin: 12px 0 0;
+  border-radius: 0 10px 10px 0;
+  background: #f6f8fc;
+  font-size: 0.87rem;
+  line-height: 1.65;
+}
+.ats-report blockquote b {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 0.77rem;
+  color: var(--ink);
+}
+.term-map .push {
+  font-size: 0.83rem;
+  color: var(--muted);
+}
+.term-map h4 {
+  margin: 20px 0 8px;
+  font-size: 0.9rem;
+}
+.term-map h4 span {
+  color: var(--muted);
+  font-weight: 500;
+  margin-left: 4px;
+}
+.term-map .tags button {
+  border-radius: 8px;
+  font-size: 0.82rem;
+  padding: 5px 10px;
+  font-weight: 550;
+}
+.term-map .shown button {
+  background: #ebfbf4;
+  color: var(--green);
+  border-color: #cbece2;
+}
+.term-map .listed button {
+  background: var(--pale);
+  color: #264aca;
+  border-color: #dce4ff;
+}
+.term-map .tags button:is(:hover, [aria-pressed="true"]) {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.term-search {
+  display: flex;
+  align-items: center;
+  position: relative;
+  margin-block: 16px;
+}
+.term-search svg {
+  position: absolute;
+  left: 14px;
+  color: var(--muted);
+}
+.term-search input {
+  padding: 10px 12px 10px 40px;
+  font-size: 0.9rem;
+}
+@media (max-width: 650px) {
+  .ats-report .card {
+    padding: 17px;
+  }
+  .ats-report .row > .push:not(span) {
+    margin-left: 0;
+  }
+  .ats-report h2 {
+    font-size: 1.45rem;
+  }
+  .report-metric summary .row {
+    font-size: 0.84rem;
+  }
+  .report-metric summary span {
+    font-size: 0.8rem;
+  }
+  .report-metric summary {
+    gap: 6px;
+  }
+  .term-map .row {
+    gap: 4px;
+  }
+  .signal {
+    font-size: 0.82rem;
+  }
+}
+
+.rv-deltas > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.88rem;
+  margin: 8px 0;
+}
+.rv-deltas b {
+  font-variant-numeric: tabular-nums;
+}
+
+.report-pair,
+.report-subscore {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.report-pair {
+  gap: 12px;
+  margin: 16px 0;
+}
+.report-pair > div {
+  background: #f3f6ff;
+  border-radius: 12px;
+  padding: 15px 18px;
+  font-size: 0.88rem;
+}
+.report-pair strong {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 1.2rem;
+  color: #284fc9;
+  margin-top: 4px;
+}
+.report-subscore {
+  gap: 6px;
+  margin: 15px 0;
+  padding: 12px 0;
+  border-block: 1px solid var(--line);
+  font-size: 0.91rem;
+}
+.report-subscore span {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 4px;
+  font-size: 0.82rem;
+}
+.report-subscore span + span {
+  border-left: 1px solid var(--line);
+}
+.report-subscore b {
+  font-size: 1.35rem;
+  color: #284fc9;
+}
+@media (max-width: 520px) {
+  .report-pair {
+    gap: 6px;
+  }
+  .report-pair > div {
+    padding: 12px 2px;
+    font-size: 0.78rem;
+  }
+  .report-pair strong {
+    gap: 3px;
+    font-size: clamp(0.78rem, 3.7vw, 1rem);
+  }
+}

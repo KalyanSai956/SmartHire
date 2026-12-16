@@ -1,0 +1,217 @@
+.rv-flow,
+.rv-progress {
+  width: min(100%, 710px);
+  margin: clamp(12px, 4vh, 56px) auto;
+  color: var(--ink);
+}
+.rv-flow > .plain {
+  margin-bottom: 14px;
+}
+.rv-question {
+  padding: clamp(18px, 4vw, 36px);
+  border-radius: 22px;
+  box-shadow: 0 10px 40px #26357009;
+  overflow-wrap: anywhere;
+}
+.rv-question progress {
+  height: 6px;
+  width: 100%;
+  flex: 1;
+  border: 0;
+  background: var(--pale);
+  border-radius: 8px;
+  overflow: hidden;
+  accent-color: var(--blue);
+}
+.rv-question progress::-webkit-progress-bar {
+  background: var(--pale);
+}
+.rv-question progress::-webkit-progress-value {
+  background: linear-gradient(90deg, #3057e5, #754cee);
+}
+.rv-question .overline {
+  margin: 26px 0 12px;
+  color: var(--blue);
+}
+.rv-question h1,
+.rv-progress h1 {
+  font: 800 clamp(1.5rem, 3.1vw, 2rem)/1.28 var(--heading);
+  letter-spacing: -0.04em;
+  margin-bottom: 12px;
+}
+.rv-question blockquote {
+  padding: 12px 17px;
+  margin: 20px 0;
+  border-left: 3px solid #7690f6;
+  background: #f5f7ff;
+  border-radius: 0 10px 10px 0;
+}
+.rv-answer {
+  position: relative;
+  margin: 20px 0 28px;
+}
+.rv-answer input {
+  padding: 18px 115px 18px 15px;
+  font-size: 1rem;
+}
+.rv-answer b {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--blue);
+  font-size: 0.88rem;
+}
+.rv-review {
+  display: flex;
+  justify-content: space-between;
+  text-align: left;
+  white-space: normal;
+  width: 100%;
+  margin: 14px 0;
+  padding: 14px;
+  gap: 8px;
+}
+.rv-review small {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
+}
+.rv-review b {
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-left: auto;
+  color: var(--blue);
+}
+.rv-review svg {
+  flex-shrink: 0;
+}
+.rv-flow .rv-skip {
+  display: flex;
+  margin: 20px auto;
+}
+.rv-progress {
+  text-align: center;
+  max-width: 640px;
+}
+.rv-ring {
+  width: 148px;
+  aspect-ratio: 1;
+  margin: 0 auto 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, white 81%, transparent 82%),
+    conic-gradient(#584cf1 var(--fill), #ebeaff 0);
+}
+.rv-ring strong {
+  font: 800 2rem var(--heading);
+}
+.rv-progress small,
+.rv-question .row small {
+  font:
+    0.78rem ui-monospace,
+    monospace;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.rv-progress ol {
+  display: grid;
+  gap: 9px;
+  list-style: none;
+  padding: 0;
+  margin: 26px 0;
+}
+.rv-progress li {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  padding: 14px 18px;
+  gap: 13px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #ffffff80;
+  color: var(--muted);
+  font-weight: 550;
+}
+.rv-progress li small {
+  margin-left: auto;
+}
+.rv-progress li span {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+}
+.rv-progress li.complete {
+  background: #effbf6;
+  border-color: #cfefdf;
+  color: var(--ink);
+}
+.rv-progress .complete span {
+  background: #07845f;
+  color: white;
+  border: none;
+}
+.rv-progress .complete svg {
+  width: 14px;
+  stroke-width: 3;
+}
+.rv-progress li.active {
+  color: #503ada;
+  background: #f1efff;
+  border-color: #d9d3ff;
+}
+.rv-progress .active span {
+  border: none;
+}
+.rv-progress .active small {
+  color: inherit;
+}
+@media (max-width: 540px) {
+  .rv-review {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .rv-review span {
+    grid-column: 1/-1;
+  }
+  .rv-review b {
+    margin-left: 0;
+  }
+  .rv-flow .rv-answer input {
+    padding-right: 12px;
+  }
+  .rv-answer b {
+    position: static;
+    display: block;
+    margin: 5px 0 0 2px;
+    transform: none;
+  }
+  .rv-progress li {
+    font-size: 0.86rem;
+    gap: 8px;
+    padding: 12px 10px;
+  }
+  .rv-question .actions {
+    flex-wrap: wrap;
+  }
+  .rv-flow {
+    margin-top: 0;
+  }
+  .rv-review {
+    font-size: 0.84rem;
+  }
+  .rv-answer input {
+    padding-right: 98px;
+  }
+  .rv-ring {
+    width: 120px;
+  }
+}

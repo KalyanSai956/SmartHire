@@ -1,60 +1,22 @@
 services:
-  redis:
-    image: redis:7-alpine
-    container_name: smarthire-redis
-    restart: unless-stopped
-
-    command:
-      - redis-server
-      - --appendonly
-      - "yes"
-
-    ports:
-      - "6379:6379"
-
-    volumes:
-      - redis_data:/data
-
-    healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-
-    networks:
-      - smarthire
-
-  backend:
+  grammar:
     build:
       context: .
-      dockerfile: Dockerfile
-
-    container_name: smarthire-backend
+      dockerfile: deploy/LanguageTool.Dockerfile
     restart: unless-stopped
-
-    env_file:
-      - .env.docker
-
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8081/v2/languages"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
+  api:
+    build: .
+    env_file: .env
+    environment:
+      LANGUAGETOOL_URL: http://grammar:8081
+    depends_on:
+      grammar:
+        condition: service_healthy
     ports:
       - "8000:8000"
-
-    depends_on:
-      redis:
-        condition: service_healthy
-
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/health"]
-      interval: 30s
-      timeout: 10s
-      start_period: 90s
-      retries: 3
-
-    networks:
-      - smarthire
-
-volumes:
-  redis_data:
-
-networks:
-  smarthire:
-    driver: bridge

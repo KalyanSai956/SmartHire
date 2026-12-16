@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/(.*)",
-      "destination": "/spa-fallback.html"
+      "destination": "/index.html"
     }
   ]
 }

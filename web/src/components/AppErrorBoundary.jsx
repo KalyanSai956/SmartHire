@@ -11,7 +11,7 @@ export default class AppErrorBoundary extends Component {
   }
 
   componentDidCatch(error) {
-    console.error("SmartHire UI error", error);
+    console.error("RoleVellum UI error", error);
   }
 
   handleRetry = () => {
@@ -34,7 +34,7 @@ export default class AppErrorBoundary extends Component {
         }}
       >
         <div style={{ maxWidth: 520, textAlign: "center" }}>
-          <h1>SmartHire is temporarily unavailable</h1>
+          <h1>RoleVellum is temporarily unavailable</h1>
           <p>Please try again in a moment.</p>
           <button type="button" onClick={this.handleRetry}>
             Try again
