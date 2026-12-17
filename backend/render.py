@@ -28,8 +28,12 @@ if os.getenv("APP_ENV") == "production":
 app.add_middleware(LimitWork)
 
 
+# The static mount handles unmatched URLs before FastAPI's slash redirect.
+@app.get("/rewrite/", include_in_schema=False)
 @app.get("/rewrite", include_in_schema=False)
+@app.get("/history/", include_in_schema=False)
 @app.get("/history", include_in_schema=False)
+@app.get("/history/{run}/", include_in_schema=False)
 @app.get("/history/{run}", include_in_schema=False)
 @app.get("/privacy", include_in_schema=False)
 @app.get("/terms", include_in_schema=False)
