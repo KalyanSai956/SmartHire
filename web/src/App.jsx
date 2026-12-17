@@ -86,6 +86,7 @@ export default function App() {
   const { user, loading, signOut } = useAuth(),
     [mode, open] = useState(),
     [quota, set] = useState(),
+    [usageError, setUsageError] = useState(""),
     [completed, setCompleted] = useState(null),
     [error, fail] = useState(""),
     [menu, toggle] = useState(false);
@@ -102,8 +103,11 @@ export default function App() {
   const refresh = () => {
     if (user)
       api("/usage")
-        .then(set)
-        .catch((e) => fail(e.message));
+        .then((value) => {
+          set(value);
+          setUsageError("");
+        })
+        .catch((e) => setUsageError("Couldn’t load usage. " + e.message));
   };
   useEffect(() => {
     toggle(false);
@@ -119,6 +123,7 @@ export default function App() {
   }, [pathname, hash]);
   useEffect(() => {
     set(null);
+    setUsageError("");
     open(null);
     fail("");
     refresh();
@@ -258,6 +263,7 @@ export default function App() {
         className={publicPage ? "" : "wrap content"}
       >
         <ErrorNote message={error} />
+        {user && <ErrorNote message={usageError} />}
         <Routes>
           <Route path="/" element={<Landing start={start} />} />
           <Route path="/privacy" element={<Policy privacy />} />
@@ -274,7 +280,7 @@ export default function App() {
                   />
                 }
               />
-              <Route path="/history" element={<Records />} />
+              <Route path="/history" element={<Records refreshUsage={refresh} />} />
               <Route
                 path="/history/:id"
                 element={

@@ -8,9 +8,11 @@ from contextlib import contextmanager
 from uuid import UUID, uuid4
 
 import httpx
+import psycopg
 from fastapi import Depends, FastAPI, Form, HTTPException, Response, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import StreamingResponse
+from fastapi.responses import JSONResponse, StreamingResponse
+from psycopg_pool import PoolTimeout
 from pydantic import BaseModel
 
 from backend import store
@@ -33,6 +35,26 @@ app.add_middleware(
 )
 log = logging.getLogger("uvicorn.error")
 auth = Depends(get_current_user)
+
+
+@app.exception_handler(psycopg.Error)
+async def database_error(request, exc):
+    # Keep connection strings, SQL and account data out of the response.
+    log.error(
+        "database request failed route=%s type=%s sqlstate=%s",
+        request.scope["route"].path,
+        type(exc).__name__,
+        exc.sqlstate,
+    )
+    temporary = isinstance(exc, (PoolTimeout, psycopg.OperationalError))
+    return JSONResponse(
+        {
+            "detail": "Database connection unavailable. Please retry shortly."
+            if temporary
+            else "Database request failed. Please contact support."
+        },
+        status_code=503 if temporary else 500,
+    )
 
 
 @app.get("/api/health", include_in_schema=False)

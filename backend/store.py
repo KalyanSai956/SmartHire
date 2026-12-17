@@ -18,8 +18,12 @@ def pool():
         os.environ["DATABASE_URL"],
         open=True,
         min_size=1,
-        max_size=3 if os.getenv("ROLE_PROFILE")=="render" else 12,
-        kwargs={"prepare_threshold": None},
+        max_size=3 if os.getenv("ROLE_PROFILE") == "render" else 12,
+        # Render and the remote pooler can idle independently. Discard a
+        # closed connection before it reaches the session or history query.
+        check=ConnectionPool.check_connection,
+        timeout=12,
+        kwargs={"prepare_threshold": None, "connect_timeout": 8},
     )
 
 

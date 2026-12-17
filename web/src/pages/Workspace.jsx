@@ -430,14 +430,21 @@ export function Workspace({ quota, refresh, onComplete }) {
     </form>
   );
 }
-export function History() {
+export function History({ refreshUsage }) {
   const [rows, set] = useState(),
+    [attempt, retry] = useState(0),
     [error, fail] = useState("");
   useEffect(() => {
+    let active = true;
     api("/history")
-      .then(set)
-      .catch((e) => fail(e.message));
-  }, []);
+      .then((items) => {
+        if (active) set(items);
+      })
+      .catch((e) => {
+        if (active) fail("Couldn’t load saved resumes. " + e.message);
+      });
+    return () => { active = false; };
+  }, [attempt]);
   return (
     <section>
       <div className="overline">Workspace</div>
@@ -449,6 +456,13 @@ export function History() {
       </div>
       <p>Reopen a result or download your latest saved wording.</p>
       <ErrorNote message={error} />
+      {error && !rows && (
+        <button className="button" onClick={() => {
+          fail("");
+          retry((n) => n + 1);
+          refreshUsage();
+        }}>Retry history</button>
+      )}
       {!rows && !error ? (
         <p>Loading…</p>
       ) : rows?.length ? (

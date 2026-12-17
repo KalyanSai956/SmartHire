@@ -53,6 +53,26 @@ class PDFTests(unittest.TestCase):
 
 
 class AuthTests(unittest.TestCase):
+    def test_database_timeout_on_authenticated_reads_is_retryable(self):
+        from psycopg_pool import PoolTimeout
+
+        with (
+            TestClient(main.app) as client,
+            patch.object(auth, "SUPABASE_URL", "https://example.org"),
+            patch.object(auth, "_verify_token", return_value={
+                "sub": str(uuid4()), "session_id": str(uuid4()),
+                "app_metadata": {"provider": "google"},
+                "amr": [{"method": "oauth"}],
+            }),
+            patch.object(auth, "pool", side_effect=PoolTimeout("private connection details")),
+        ):
+            for path in ("/api/history", "/api/usage"):
+                response = client.get(path, headers={"Authorization": "Bearer synthetic"})
+                self.assertEqual(response.status_code, 503)
+                self.assertIn("Database connection", response.json()["detail"])
+                self.assertNotIn("private", response.text)
+                self.assertEqual(client.get(path).status_code, 401)
+
     def test_signed_tokens(self):
         key = "abcde" * 12
         for provider, method, ok in [
